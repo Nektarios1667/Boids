@@ -49,7 +49,7 @@
             boidManager = new(batch);
 
             // Fill boids
-            for (int i = 0; i < 300; i++)
+            for (int i = 0; i < 2000; i++)
             {
                 Vector2 loc = new(RandomManager.RandomIntRange(0, Constants.WindowX), RandomManager.RandomIntRange(0, Constants.WindowY));
                 Vector2 vel = RandomManager.RandomUnitVec2() * 100;
@@ -86,22 +86,22 @@
             if (InputManager.KeyDown(KeyBinds.Exit)) Exit();
 
             // Add boid
-            if (InputManager.KeyPressed(Keys.A))
+            if (InputManager.KeyPressed(Keys.D1))
                 boidManager.Boids.Add(new(InputManager.MousePosition.ToVector2(), RandomManager.RandomUnitVec2() * 100, 2, Color.Red));
-            if (InputManager.KeyPressed(Keys.B))
+            if (InputManager.KeyPressed(Keys.D2))
                 boidManager.Boids.Add(new(InputManager.MousePosition.ToVector2(), RandomManager.RandomUnitVec2() * 100, 3, Color.Green));
-            if (InputManager.KeyPressed(Keys.C))
+            if (InputManager.KeyPressed(Keys.D3))
                 boidManager.Boids.Add(new(InputManager.MousePosition.ToVector2(), RandomManager.RandomUnitVec2() * 100, 3, Color.Blue));
-            if (InputManager.KeyPressed(Keys.D))
+            if (InputManager.KeyPressed(Keys.D4))
                 boidManager.Boids.Add(new(InputManager.MousePosition.ToVector2(), RandomManager.RandomUnitVec2() * 100, 4, Color.Yellow));
-            if (InputManager.KeyPressed(Keys.E))
+            if (InputManager.KeyPressed(Keys.D5))
                 boidManager.Boids.Add(new(InputManager.MousePosition.ToVector2(), RandomManager.RandomUnitVec2() * 100, 6, Color.Purple));
 
             // Managers
             TimerManager.Update(gameManager);
             gameManager.Update(deltaTime);
             playerManager.Update(gameManager);
-            boidManager.Update(deltaTime * 2);
+            boidManager.Update(deltaTime);
 
             // Base
             base.Update(gameTime);

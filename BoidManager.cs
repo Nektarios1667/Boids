@@ -20,7 +20,7 @@ internal class BoidManager
     public void Update(float deltaTime)
     {
         foreach (Boid boid in Boids)
-            boid.Update(deltaTime, GetNeighbors(boid));
+            boid.Update(deltaTime * Constants.SimulationSpeed, GetNeighbors(boid));
 
         UpdateGrid();
     }

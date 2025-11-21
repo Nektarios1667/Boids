@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MonoGame.Extended;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -28,14 +29,14 @@ internal class Boid
         int cohesionCount = 0;
 
         // Walls
-        if (Position.X < Constants.Separation)
-            wallSeperation.X += Constants.WallSeparationStrength * (Constants.WallSeparation - Position.X) / Constants.WallSeparation;
-        else if (Position.X > Constants.WindowX - Constants.Separation)
-            wallSeperation.X -= Constants.WallSeparationStrength * (Position.X - (Constants.WindowX - Constants.WallSeparation)) / Constants.WallSeparation;
-        if (Position.Y < Constants.Separation)
-            wallSeperation.Y += Constants.WallSeparationStrength * (Constants.WallSeparation - Position.Y) / Constants.WallSeparation;
-        else if (Position.Y > Constants.WindowY - Constants.Separation)
-            wallSeperation.Y -= Constants.WallSeparationStrength * (Position.Y - (Constants.WindowY - Constants.WallSeparation)) / Constants.WallSeparation;
+        //if (Position.X < Constants.Separation)
+        //    wallSeperation.X += Constants.WallSeparationStrength * (Constants.WallSeparation - Position.X) / Constants.WallSeparation;
+        //else if (Position.X > Constants.WindowX - Constants.Separation)
+        //    wallSeperation.X -= Constants.WallSeparationStrength * (Position.X - (Constants.WindowX - Constants.WallSeparation)) / Constants.WallSeparation;
+        //if (Position.Y < Constants.Separation)
+        //    wallSeperation.Y += Constants.WallSeparationStrength * (Constants.WallSeparation - Position.Y) / Constants.WallSeparation;
+        //else if (Position.Y > Constants.WindowY - Constants.Separation)
+        //    wallSeperation.Y -= Constants.WallSeparationStrength * (Position.Y - (Constants.WindowY - Constants.WallSeparation)) / Constants.WallSeparation;
 
         // Flocking
         foreach (Boid neighbor in neighbors)
@@ -81,6 +82,10 @@ internal class Boid
             Velocity += cohesionForce * Constants.CohesionStrength;
         }
 
+        // Minimum speed
+        if (Velocity.LengthSquared() < 0.01f)
+            Velocity = new Vector2(1f, 0f); // or random unit vector
+
         // Desired base speed
         Vector2 forwardForce = Vector2.Normalize(Velocity) * Constants.BaseSpeed;
         Velocity += forwardForce * deltaTime;
@@ -92,10 +97,19 @@ internal class Boid
         if (dist > 0 && dist < Constants.MouseInteractionSize)
             Velocity += Vector2.Normalize(toMouse) * (Constants.MouseInteractionSize - toMouse.Length()) / Constants.MouseInteractionSize;
 
+        // Random jitter
+        Velocity.Rotate(RandomManager.RandomFloatRange(-Constants.Jitter, Constants.Jitter));
+
         // Update position
         if (Velocity.LengthSquared() > Constants.MaxSpeed * Constants.MaxSpeed)
             Velocity = Vector2.Normalize(Velocity) * Constants.MaxSpeed;
         Position += Velocity * deltaTime;
+
+        // Scroll around screen
+        if (Position.X < 0) Position += new Vector2(Constants.WindowX, 0);
+        if (Position.X > Constants.WindowX) Position -= new Vector2(Constants.WindowX, 0);
+        if (Position.Y < 0) Position += new Vector2(0, Constants.WindowY);
+        if (Position.Y > Constants.WindowY) Position -= new Vector2(0, Constants.WindowY);
     }
 
 }
